@@ -5,15 +5,21 @@
 ![Calendar](https://img.shields.io/badge/Calendar-FullCalendar-3B82F6)
 ![Status](https://img.shields.io/badge/Status-Demo%20Ready-success)
 
+
 Frontend Angular du projet Libero.  
 Version orientee demo, connectee par defaut au backend Spring (`backend2`) via proxy `/api`.
+
+- 🔗 **Demo live** : [https://libero.sevrard.fr](https://libero.sevrard.fr)
+- 🔗 **Backend repo** : [https://github.com/Sevrard/libero-backend-Springboot](https://github.com/Sevrard/libero-backend-Springboot)
+
+![Aperçu de l'application](./liberoFront.png)
 
 ## Sommaire
 
 - [Points forts](#points-forts)
 - [Stack](#stack)
 - [Demarrage rapide](#demarrage-rapide)
-- [Configuration API (Node vs Spring)](#configuration-api-node-vs-spring)
+- [Configuration API](#configuration-api)
 - [Scripts npm](#scripts-npm)
 - [Build production](#build-production)
 - [Publication GitHub](#publication-github)
@@ -52,26 +58,22 @@ npm start
 
 L'app est dispo sur [http://localhost:4200](http://localhost:4200).
 
-## Configuration API (Node vs Spring)
+## Configuration API
 
 Le frontend passe par un proxy Angular et cible `/api`.
 
 - `npm start` / `npm run start:spring` -> proxy vers `http://localhost:8081`
-- `npm run start:node` -> proxy vers `http://localhost:3000`
 
 Fichiers utiles:
 
 - `proxy.spring.conf.json`
-- `proxy.node.conf.json`
 - `src/environments/environment.spring.ts`
-- `src/environments/environment.node.ts`
 - `src/app/core/api-url.ts`
 
 ## Scripts npm
 
 - `npm start` : lance le front avec backend Spring
 - `npm run start:spring` : idem explicite
-- `npm run start:node` : lance le front avec backend Node
 - `npm run build` : build standard
 - `npm run build:prod` : build production
 - `npm run serve:prod` : build prod + serveur statique local
