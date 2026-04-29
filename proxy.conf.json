@@ -1,0 +1,12 @@
+{
+  "/api/education-gouv": {
+    "target": "https://data.education.gouv.fr",
+    "secure": true,
+    "changeOrigin": true,
+    "pathRewrite": { "^/api/education-gouv": "" }
+  },
+  "/api": {
+    "target": "http://localhost:8081",
+    "secure": false
+  }
+}

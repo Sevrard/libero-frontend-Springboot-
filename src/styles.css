@@ -1,0 +1,103 @@
+@import "tailwindcss" source("./");
+
+@source "./app";
+@source "./index.html";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* FullCalendar en mode sombre */
+.dark .fc {
+  --fc-border-color: var(--color-slate-600);
+  --fc-page-bg-color: var(--color-slate-900);
+  --fc-neutral-bg-color: var(--color-slate-800);
+  --fc-list-event-hover-bg-color: var(--color-slate-700);
+  --fc-today-bg-color: var(--color-slate-800);
+}
+.dark .fc-theme-standard .fc-scrollgrid,
+.dark .fc-theme-standard td,
+.dark .fc-theme-standard th {
+  border-color: var(--color-slate-600);
+}
+.dark .fc .fc-toolbar-title,
+.dark .fc .fc-button,
+.dark .fc .fc-col-header-cell-cushion,
+.dark .fc .fc-timegrid-slot-label,
+.dark .fc .fc-daygrid-day-number {
+  color: var(--color-slate-200);
+}
+.dark .fc .fc-button:not(.fc-button-primary) {
+  background-color: var(--color-slate-700);
+  border-color: var(--color-slate-600);
+}
+.dark .fc .fc-button:hover:not(.fc-button-primary) {
+  background-color: var(--color-slate-600);
+}
+.dark .fc .fc-timegrid-slot {
+  color: var(--color-slate-400);
+}
+
+/* ngx-editor : titres (Header 1, 2, …) visibles dans l’éditeur */
+.NgxEditor__Content h1 { font-size: 1.875rem; font-weight: 700; line-height: 1.2; margin: 0.75em 0 0.25em; }
+.NgxEditor__Content h2 { font-size: 1.5rem; font-weight: 600; line-height: 1.3; margin: 0.6em 0 0.2em; }
+.NgxEditor__Content h3 { font-size: 1.25rem; font-weight: 600; line-height: 1.4; margin: 0.5em 0 0.2em; }
+.NgxEditor__Content h4 { font-size: 1.125rem; font-weight: 600; line-height: 1.4; margin: 0.5em 0 0.2em; }
+.NgxEditor__Content h5 { font-size: 1rem; font-weight: 600; line-height: 1.5; margin: 0.4em 0 0.2em; }
+.NgxEditor__Content h6 { font-size: 0.875rem; font-weight: 600; line-height: 1.5; margin: 0.4em 0 0.2em; }
+.NgxEditor__Content h1:first-child,
+.NgxEditor__Content h2:first-child,
+.NgxEditor__Content h3:first-child,
+.NgxEditor__Content h4:first-child,
+.NgxEditor__Content h5:first-child,
+.NgxEditor__Content h6:first-child { margin-top: 0; }
+
+/* ngx-editor : thème sombre */
+.dark .NgxEditor__Wrapper,
+.dark .NgxEditor {
+  --ngx-editor-background-color: var(--color-slate-700);
+  --ngx-editor-text-color: var(--color-slate-100);
+  --ngx-editor-placeholder-color: var(--color-slate-400);
+  --ngx-editor-border-color: var(--color-slate-600);
+  --ngx-editor-wrapper-border-color: var(--color-slate-600);
+  --ngx-editor-menubar-bg-color: #fff;
+  --ngx-editor-blockquote-color: var(--color-slate-500);
+  --ngx-editor-menu-item-hover-bg-color: var(--color-slate-200);
+  --ngx-editor-menu-item-active-color: var(--color-indigo-600);
+  --ngx-editor-menu-item-active-bg-color: var(--color-indigo-100);
+  --ngx-editor-seperator-color: var(--color-slate-300);
+  --ngx-editor-popup-bg-color: #fff;
+  --ngx-editor-popup-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.15);
+  --ngx-editor-focus-ring-color: var(--color-indigo-500);
+  --ngx-editor-bubble-bg-color: var(--color-slate-600);
+  --ngx-editor-bubble-text-color: var(--color-slate-100);
+  --ngx-editor-bubble-item-hover-color: var(--color-slate-500);
+  --ngx-editor-bubble-seperator-color: var(--color-slate-400);
+}
+.dark .NgxEditor__Content blockquote {
+  border-left-color: var(--color-slate-500);
+}
+/* Barre d’outils : boutons blancs avec icônes sombres */
+.dark .NgxEditor__MenuBar .NgxEditor__MenuItem--Icon,
+.dark .NgxEditor__MenuBar .NgxEditor__Dropdown--Text {
+  color: var(--color-slate-700);
+}
+.dark .NgxEditor__MenuBar .NgxEditor__MenuItem--Icon svg {
+  fill: currentColor;
+  stroke: currentColor;
+}
+.dark .NgxEditor__MenuBar .NgxEditor__MenuItem--Icon:hover,
+.dark .NgxEditor__MenuBar .NgxEditor__Dropdown:hover {
+  color: var(--color-slate-900);
+}
+.dark .NgxEditor__MenuBar .NgxEditor__MenuItem--Active .NgxEditor__MenuItem--Icon,
+.dark .NgxEditor__MenuBar .NgxEditor__MenuItem .NgxEditor__MenuItem--Active {
+  color: var(--color-indigo-600);
+}
+.dark .NgxEditor__Dropdown .NgxEditor__Dropdown--Text:after {
+  border-top-color: var(--color-slate-700);
+}
+.dark .NgxEditor__Dropdown .NgxEditor__Dropdown--Item {
+  color: var(--color-slate-800);
+}
+.dark .NgxEditor__Dropdown .NgxEditor__Dropdown--Active .NgxEditor__Dropdown--Item {
+  color: var(--color-indigo-600);
+}

@@ -1,0 +1,145 @@
+/* Pour que l'agenda prenne toute la hauteur disponible (surtout sur mobile) */
+:host {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* Conteneur du calendrier : remplit l'espace restant */
+:host ::ng-deep .agenda-calendar-wrapper full-calendar,
+:host ::ng-deep .agenda-calendar-wrapper .fc {
+  flex: 1;
+  min-height: 0;
+}
+
+:host ::ng-deep .agenda-calendar-wrapper .fc {
+  height: 100% !important;
+}
+
+/* Ligne « maintenant » rouge comme sur la maquette */
+:host ::ng-deep .fc .fc-timegrid-now-indicator-line {
+  border-color: rgb(239 68 68);
+}
+
+:host ::ng-deep .fc .fc-timegrid-now-indicator-arrow {
+  border-color: rgb(239 68 68);
+}
+
+/* Hauteur des cases Date (en-tête des jours) */
+:host ::ng-deep .fc .fc-scrollgrid-section-header > th {
+  min-height: 56px;
+}
+
+:host ::ng-deep .fc .fc-col-header-cell {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  vertical-align: middle;
+}
+
+:host ::ng-deep .fc .fc-col-header-cell .fc-scrollgrid-sync-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+}
+
+/* Jour actuel : cercle coloré (indigo) autour du jour */
+:host ::ng-deep .fc .fc-col-header-cell.fc-day-today {
+  background: transparent;
+}
+
+:host ::ng-deep .fc .fc-col-header-cell.fc-day-today .fc-scrollgrid-sync-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+:host ::ng-deep .fc .fc-col-header-cell.fc-day-today .fc-scrollgrid-sync-inner a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.25rem;
+  min-height: 2.25rem;
+  padding: 0 0.5rem;
+  border-radius: 9999px;
+  background-color: rgb(99 102 241);
+  color: white !important;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+:host ::ng-deep .fc .fc-col-header-cell.fc-day-today .fc-scrollgrid-sync-inner a:hover {
+  background-color: rgb(79 70 229);
+  color: white !important;
+}
+
+/* Thème sombre : ajuster la colonne « aujourd’hui » */
+:host-context(.dark) ::ng-deep .fc .fc-col-header-cell.fc-day-today .fc-scrollgrid-sync-inner a {
+  background-color: rgb(99 102 241);
+  color: white !important;
+}
+
+/* Créneaux : afficher l'heure et le nom (couleur gérée via backgroundColor sur l'événement) */
+/* L'heure est affichée par défaut par FullCalendar ; on s'assure qu'elle reste visible */
+
+/* Emoji cabinet 🏥 / voiture 🚗 → icônes Lucide dans le coin supérieur droit du créneau */
+:host ::ng-deep .fc-event-location-icon {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 1rem;
+  line-height: 1;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: inherit;
+}
+:host ::ng-deep .fc-event-location-icon .fc-location-svg {
+  flex-shrink: 0;
+}
+
+/* Jours fériés : fond discret */
+:host ::ng-deep .fc-jour-ferie {
+  background-color: rgba(248, 113, 113, 0.2) !important;
+  opacity: 1;
+}
+
+:host-context(.dark) ::ng-deep .fc-jour-ferie {
+  background-color: rgba(239, 68, 68, 0.25) !important;
+}
+
+/* Vacances scolaires : fond distinct (bleu visible) */
+:host ::ng-deep .fc-vacances-scolaires {
+  background-color: rgba(59, 130, 246, 0.25) !important;
+  opacity: 1;
+}
+
+:host-context(.dark) ::ng-deep .fc-vacances-scolaires {
+  background-color: rgba(59, 130, 246, 0.3) !important;
+}
+
+/* Créneaux annulés : hachurage (option activée dans les paramètres de l'agenda) */
+:host ::ng-deep .fc .fc-event.fc-cancelled,
+:host ::ng-deep .fc .fc-event.fc-absence-tardive {
+  background-image: repeating-linear-gradient(
+      45deg,
+      rgba(15, 23, 42, 0.25) 0,
+      rgba(15, 23, 42, 0.25) 3px,
+      transparent 3px,
+      transparent 7px
+    );
+  background-blend-mode: multiply;
+}
+
+:host-context(.dark) ::ng-deep .fc .fc-event.fc-cancelled,
+:host-context(.dark) ::ng-deep .fc .fc-event.fc-absence-tardive {
+  background-image: repeating-linear-gradient(
+      45deg,
+      rgba(15, 23, 42, 0.45) 0,
+      rgba(15, 23, 42, 0.45) 3px,
+      transparent 3px,
+      transparent 7px
+    );
+  background-blend-mode: multiply;
+}

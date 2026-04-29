@@ -1,0 +1,11 @@
+export { AgendaComponent } from './agenda.component';
+export { CabinetComponent } from './cabinet.component';
+export { DirectoryComponent } from './directory.component';
+export { MotifsManagementComponent } from './motifs-management.component';
+export { PatientFicheComponent } from './patient-fiche.component';
+export { PatientsManagementComponent } from './patients-management.component';
+export { RecapSheetDashboardComponent } from './recap-sheet-dashboard.component';
+export { SmsManagementComponent } from './sms-management.component';
+export { LoginPageComponent } from './login-page.component';
+export { RegisterPageComponent } from './register-page.component';
+export { AuthCallbackPageComponent } from './auth-callback-page.component';

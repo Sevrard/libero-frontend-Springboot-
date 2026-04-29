@@ -1,0 +1,274 @@
+<div class="flex min-h-screen flex-col bg-slate-50 dark:bg-slate-900">
+  <!-- Top bar : fond cohérent en dark -->
+  <header
+    class="fixed left-0 right-0 top-0 z-30 flex h-12 items-center justify-end gap-2 bg-slate-50 px-4 dark:bg-slate-900"
+    aria-label="Barre principale"
+  >
+    @if (auth.isLoggedIn()) {
+      <button
+        type="button"
+        class="rounded-lg p-2 text-slate-800 hover:bg-slate-200/80 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white md:hidden"
+        (click)="toggleSidebar()"
+        aria-label="Ouvrir le menu"
+      >
+        <i-lucide name="panel-left-open" [size]="20" class="shrink-0" aria-hidden="true"></i-lucide>
+      </button>
+    }
+    <button
+      type="button"
+      class="rounded-lg p-2 text-slate-800 hover:bg-slate-200/80 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+      (click)="darkMode.toggle()"
+      [attr.aria-label]="darkMode.isDark() ? 'Désactiver le mode sombre' : 'Activer le mode sombre'"
+    >
+      @if (darkMode.isDark()) {
+        <i-lucide name="moon" [size]="16" class="shrink-0" aria-hidden="true"></i-lucide>
+      } @else {
+        <i-lucide name="sun" [size]="16" class="shrink-0" aria-hidden="true"></i-lucide>
+      }
+    </button>
+    @if (auth.isLoggedIn()) {
+      <button
+        type="button"
+        class="rounded-lg border border-slate-300/80 bg-white/90 px-2.5 py-1 text-xs font-medium text-slate-700 backdrop-blur-sm hover:bg-slate-50 dark:border-slate-600 dark:bg-slate-800/90 dark:text-slate-200 dark:hover:bg-slate-700"
+        (click)="logout()"
+      >
+        Déconnexion
+      </button>
+    } @else {
+      <a
+        routerLink="/login"
+        routerLinkActive="font-semibold text-indigo-600"
+        class="rounded-lg px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-200/80 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+      >
+        Login
+      </a>
+      <a
+        routerLink="/register"
+        class="rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white hover:bg-indigo-500 dark:bg-indigo-700 dark:hover:bg-indigo-600"
+      >
+        Inscription
+      </a>
+      <button
+        type="button"
+        class="rounded-lg border border-slate-300/80 bg-white/90 px-2.5 py-1 text-xs font-medium text-slate-700 backdrop-blur-sm hover:bg-slate-50 disabled:opacity-60 dark:border-slate-600 dark:bg-slate-800/90 dark:text-slate-200 dark:hover:bg-slate-700"
+        [disabled]="demoLoggingIn()"
+        (click)="loginDemo()"
+      >
+        {{ demoLoggingIn() ? 'Connexion…' : 'Compte demo' }}
+      </button>
+    }
+  </header>
+
+  <div class="flex flex-1 pt-12">
+    @if (auth.isLoggedIn()) {
+      <!-- Overlay mobile : ferme le menu au clic -->
+      @if (sidebarOpen()) {
+        <button
+          type="button"
+          class="fixed inset-0 z-30 bg-black/50 md:hidden"
+          (click)="closeSidebar()"
+          aria-label="Fermer le menu"
+        ></button>
+      }
+      <!-- Side menu : overlay sur mobile, fixe sur desktop ; réductible -->
+      <aside
+        class="fixed left-0 top-0 z-40 flex h-screen flex-col border-r border-slate-200 bg-white transition-[width,transform] duration-200 ease-out dark:border-slate-700 dark:bg-slate-800 w-56 -translate-x-full md:translate-x-0 md:w-56"
+        [class.translate-x-0]="sidebarOpen()"
+        [class.md:w-16]="sidebarCollapsed()"
+        [class.md:w-56]="!sidebarCollapsed()"
+        aria-label="Menu principal"
+      >
+        <!-- Bouton fermer (mobile) / réduire (desktop) -->
+        <div class="flex items-center justify-end border-b border-slate-200 px-2 py-2 dark:border-slate-700">
+          <button
+            type="button"
+            class="rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700 md:hidden"
+            (click)="closeSidebar()"
+            aria-label="Fermer le menu"
+          >
+            <i-lucide name="x" [size]="20" aria-hidden="true"></i-lucide>
+          </button>
+          <button
+            type="button"
+            class="hidden rounded-lg p-2 text-slate-600 hover:bg-slate-100 dark:text-slate-400 dark:hover:bg-slate-700 md:block"
+            (click)="toggleSidebarCollapsed()"
+            [attr.aria-label]="sidebarCollapsed() ? 'Agrandir le menu' : 'Réduire le menu'"
+          >
+            @if (sidebarCollapsed()) {
+              <i-lucide name="panel-right-open" [size]="20" aria-hidden="true"></i-lucide>
+            } @else {
+              <i-lucide name="panel-left-close" [size]="20" aria-hidden="true"></i-lucide>
+            }
+          </button>
+        </div>
+        <!-- Logo -->
+        <div class="flex justify-center border-b border-slate-200 py-4 dark:border-slate-700" [class.py-2]="sidebarCollapsed()">
+          <a routerLink="/recap" (click)="closeSidebar()" class="flex items-center justify-center focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-white rounded dark:focus:ring-offset-slate-800">
+            <img
+              src="/logos/logo.png"
+              alt="Libero"
+              class="h-24 w-auto transition-[height] duration-200"
+              [class.h-10]="sidebarCollapsed()"
+            />
+          </a>
+        </div>
+
+        <!-- Profil : avatar cliquable + nom + rôle -->
+        <div class="flex flex-col items-center border-b border-slate-200 px-4 py-5 dark:border-slate-700" [class.px-2]="sidebarCollapsed()" [class.py-3]="sidebarCollapsed()">
+          <input
+            #avatarInput
+            type="file"
+            accept="image/*"
+            class="hidden"
+            (change)="onAvatarFileSelected($event)"
+          />
+          <button
+            type="button"
+            class="group relative flex shrink-0 rounded-full border-2 border-slate-300 bg-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 focus:ring-offset-white dark:border-slate-500 dark:bg-slate-600 dark:focus:ring-offset-slate-800 transition-[width,height] duration-200"
+            [class.h-20]="!sidebarCollapsed()"
+            [class.w-20]="!sidebarCollapsed()"
+            [class.h-10]="sidebarCollapsed()"
+            [class.w-10]="sidebarCollapsed()"
+            (click)="triggerAvatarChange(avatarInput)"
+            aria-label="Changer la photo de profil"
+          >
+            @if (avatarUrl()) {
+              <img [src]="avatarUrl()" alt="" class="h-full w-full rounded-full object-cover" />
+            } @else {
+              <span class="flex h-full w-full items-center justify-center rounded-full text-slate-500 dark:text-slate-300">
+                <i-lucide name="user" [size]="sidebarCollapsed() ? 20 : 40" aria-hidden="true"></i-lucide>
+              </span>
+            }
+            @if (!sidebarCollapsed()) {
+              <span class="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 text-xs font-medium text-white opacity-0 transition group-hover:opacity-100">Changer</span>
+            }
+          </button>
+          @if (!sidebarCollapsed()) {
+            <p class="mt-3 text-center font-semibold text-indigo-600 dark:text-indigo-400">{{ auth.currentPractitioner()?.name }}</p>
+            <p class="mt-0.5 text-xs uppercase tracking-wider text-slate-500 dark:text-slate-400">Praticien</p>
+          }
+        </div>
+
+        <div class="border-t border-slate-200 px-3 py-3 dark:border-slate-700" [class.hidden]="sidebarCollapsed()">
+          <label class="sr-only" for="sidebar-search">Recherche</label>
+          <input
+            id="sidebar-search"
+            type="search"
+            placeholder="Recherche patient…"
+            [value]="searchService.query()"
+            (input)="onSearchInput($any($event.target).value)"
+            (keydown.enter)="$event.preventDefault(); onSearchInput($any($event.target).value)"
+            class="w-full rounded-lg border border-slate-200 bg-slate-100 px-3 py-2 text-sm text-slate-900 placeholder-slate-500 focus:ring-2 focus:ring-indigo-500 dark:border-0 dark:bg-slate-700/50 dark:text-white dark:placeholder-slate-400"
+          />
+        </div>
+
+        <nav class="flex-1 space-y-0.5 border-t border-slate-200 px-2 py-3 dark:border-slate-700" aria-label="Navigation" [class.px-1]="sidebarCollapsed()">
+          <a
+            routerLink="/recap"
+            routerLinkActive="bg-indigo-100 text-indigo-700 dark:bg-indigo-600/20 dark:text-indigo-400"
+            (click)="closeSidebar()"
+            title="Tableau de bord"
+            class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+            [class.justify-center]="sidebarCollapsed()"
+            [class.px-2]="sidebarCollapsed()"
+          >
+            <i-lucide name="layout-dashboard" [size]="20" class="shrink-0" aria-hidden="true"></i-lucide>
+            @if (!sidebarCollapsed()) {
+              <span>Tableau de bord</span>
+            }
+          </a>
+          <a
+            routerLink="/agenda"
+            routerLinkActive="bg-indigo-100 text-indigo-700 dark:bg-indigo-600/20 dark:text-indigo-400"
+            (click)="closeSidebar()"
+            title="Agenda"
+            class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+            [class.justify-center]="sidebarCollapsed()"
+            [class.px-2]="sidebarCollapsed()"
+          >
+            <i-lucide name="calendar" [size]="20" class="shrink-0" aria-hidden="true"></i-lucide>
+            @if (!sidebarCollapsed()) {
+              <span>Agenda</span>
+            }
+          </a>
+          <a
+            routerLink="/patients"
+            routerLinkActive="bg-indigo-100 text-indigo-700 dark:bg-indigo-600/20 dark:text-indigo-400"
+            (click)="closeSidebar()"
+            title="Patients"
+            class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+            [class.justify-center]="sidebarCollapsed()"
+            [class.px-2]="sidebarCollapsed()"
+          >
+            <i-lucide name="users" [size]="20" class="shrink-0" aria-hidden="true"></i-lucide>
+            @if (!sidebarCollapsed()) {
+              <span>Patients</span>
+            }
+          </a>
+          <a
+            routerLink="/cabinet"
+            routerLinkActive="bg-indigo-100 text-indigo-700 dark:bg-indigo-600/20 dark:text-indigo-400"
+            (click)="closeSidebar()"
+            title="Cabinet"
+            class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+            [class.justify-center]="sidebarCollapsed()"
+            [class.px-2]="sidebarCollapsed()"
+          >
+            <i-lucide name="building-2" [size]="20" class="shrink-0" aria-hidden="true"></i-lucide>
+            @if (!sidebarCollapsed()) {
+              <span>Cabinet</span>
+            }
+          </a>
+          <a
+            routerLink="/directory"
+            routerLinkActive="bg-indigo-100 text-indigo-700 dark:bg-indigo-600/20 dark:text-indigo-400"
+            (click)="closeSidebar()"
+            title="Annuaire professionnel"
+            class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+            [class.justify-center]="sidebarCollapsed()"
+            [class.px-2]="sidebarCollapsed()"
+          >
+            <i-lucide name="book-open" [size]="20" class="shrink-0" aria-hidden="true"></i-lucide>
+            @if (!sidebarCollapsed()) {
+              <span>Annuaire professionnel</span>
+            }
+          </a>
+          <a
+            routerLink="/sms"
+            routerLinkActive="bg-indigo-100 text-indigo-700 dark:bg-indigo-600/20 dark:text-indigo-400"
+            (click)="closeSidebar()"
+            title="Gestion SMS"
+            class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-700 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
+            [class.justify-center]="sidebarCollapsed()"
+            [class.px-2]="sidebarCollapsed()"
+          >
+            <i-lucide name="message-circle" [size]="20" class="shrink-0" aria-hidden="true"></i-lucide>
+            @if (!sidebarCollapsed()) {
+              <span>Gestion SMS</span>
+              @if (pendingSms.pendingCount() > 0) {
+                <span class="inline-flex items-center justify-center min-w-5 rounded-full bg-amber-500 px-1.5 py-0.5 text-xs font-semibold text-white" aria-label="{{ pendingSms.pendingCount() }} SMS en attente">{{ pendingSms.pendingCount() }}</span>
+              }
+            }
+          </a>
+        </nav>
+      </aside>
+
+      <main
+        class="min-h-0 min-w-0 flex flex-1 flex-col bg-slate-50 pt-2 dark:bg-slate-900 pl-0 transition-[padding] duration-200"
+        [class.md:pl-16]="sidebarCollapsed()"
+        [class.md:pl-56]="!sidebarCollapsed()"
+      >
+        <div class="flex min-h-0 flex-1 flex-col">
+          <router-outlet />
+        </div>
+      </main>
+    } @else {
+      <main class="min-h-0 min-w-0 flex flex-1 flex-col bg-slate-50 pt-2 dark:bg-slate-900">
+        <div class="flex min-h-0 flex-1 flex-col">
+          <router-outlet />
+        </div>
+      </main>
+    }
+  </div>
+</div>
+<app-toast-container />
