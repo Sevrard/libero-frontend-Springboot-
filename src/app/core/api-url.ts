@@ -1,11 +1,9 @@
-import { environment } from '../../environments/environment.spring';
+import { environment } from '../../environments/environment';
 
 /**
  * URL de base de l'API backend.
  *
- * Les environnements Angular décident de la cible :
- * - node   -> proxy vers localhost:3000
- * - spring -> proxy vers localhost:8081
- * - prod   -> API publique
+ * L'environnement Angular actif decide de la cible
+ * via les fileReplacements d'Angular.
  */
 export const API_URL = environment.apiUrl;
